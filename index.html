@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>TaskFlow — Kanban doskasi</title>
+        <link rel="icon" type="img/png" href="image_a932f493.jpg">
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div class="app">
+            <aside class="sidebar">
+                <div class="brand">
+                    <div class="brand-icon"><i
+                            class="fa-solid fa-check"></i></div>
+                    <div>
+                        <h1>TaskFlow</h1>
+                        <p>Rejalashtir · Bajar</p>
+                    </div>
+                </div>
+
+                <nav class="nav">
+                    <button class="nav-item active" data-tab="dashboard"><i
+                            class="fa-solid fa-house"></i> Boshqaruv
+                        paneli</button>
+                    <button class="nav-item" data-tab="projects"><i
+                            class="fa-solid fa-folder"></i> Loyihalarim</button>
+                    <button class="nav-item" data-tab="tasks"><i
+                            class="fa-solid fa-list-check"></i>
+                        Vazifalarim</button>
+                    <button class="nav-item" data-tab="calendar"><i
+                            class="fa-regular fa-calendar"></i> Taqvim</button>
+                    <button class="nav-item" data-tab="team"><i
+                            class="fa-solid fa-users"></i> Jamoa
+                        a'zolari</button>
+                    <button class="nav-item" data-tab="settings"><i
+                            class="fa-solid fa-gear"></i> Sozlamalar</button>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <div class="theme-switch">
+                        <i class="fa-solid fa-sun sun-icon"></i>
+                        <label class="switch">
+                            <input type="checkbox" id="themeToggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                        <i class="fa-solid fa-moon moon-icon"></i>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="main">
+                <header class="topbar">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="searchInput"
+                            placeholder="Vazifalarni qidirish...">
+                    </div>
+
+                    <div class="topbar-actions">
+                        <button class="icon-btn" id="notifyBtn">
+                            <i class="fa-regular fa-bell"></i>
+                            <span class="badge" id="notifyBadge">3</span>
+                        </button>
+
+                        <div class="profile" id="profileBtn">
+                            <div class="avatar">KT</div>
+                            <i class="fa-solid fa-chevron-down"></i>
+                            <div class="dropdown" id="profileDropdown">
+                                <div class="dropdown-header">
+                                    <strong>Kenji Takahashi</strong>
+                                    <span>Loyiha menejeri</span>
+                                </div>
+                                <button data-tab-jump="settings"><i
+                                        class="fa-solid fa-gear"></i>
+                                    Sozlamalar</button>
+                                <button id="resetDemoBtn"><i
+                                        class="fa-solid fa-rotate-left"></i>
+                                    Demo ma'lumotlarni tiklash</button>
+                            </div>
+                        </div>
+
+                        <div class="notify-panel" id="notifyPanel">
+                            <div class="notify-header">
+                                <strong>Bildirishnomalar</strong>
+                                <button id="clearNotifyBtn">Tozalash</button>
+                            </div>
+                            <div id="notifyList"></div>
+                        </div>
+                    </div>
+                </header>
+
+                <section id="tab-dashboard" class="tab-content active">
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-icon purple"><i
+                                    class="fa-solid fa-check"></i></div>
+                            <div class="kpi-info">
+                                <span>Jami vazifalar</span>
+                                <h2 id="kpiTotal">0</h2>
+                                <small class="up">+12%</small>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon blue"><i
+                                    class="fa-solid fa-play"></i></div>
+                            <div class="kpi-info">
+                                <span>Jarayonda</span>
+                                <h2 id="kpiProgress">0</h2>
+                                <small class="up">+8%</small>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon green"><i
+                                    class="fa-solid fa-circle-check"></i></div>
+                            <div class="kpi-info">
+                                <span>Bajarilgan</span>
+                                <h2 id="kpiDone">0</h2>
+                                <small class="up">+20%</small>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon orange"><i
+                                    class="fa-solid fa-users"></i></div>
+                            <div class="kpi-info">
+                                <span>Jamoa a'zolari</span>
+                                <h2 id="kpiMembers">5</h2>
+                                <small class="neutral">0%</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="board-header">
+                        <div>
+                            <h2><i class="fa-solid fa-table-columns"></i> Kanban
+                                doskasi</h2>
+                            <p>Vazifalarni ustunlar o'rtasida sudrab
+                                o'tkazing</p>
+                        </div>
+                        <div class="board-actions">
+                            <button class="btn btn-secondary"
+                                id="addColumnBtn"><i
+                                    class="fa-solid fa-plus"></i> Ustun
+                                qo'shish</button>
+                            <button class="btn btn-primary" id="addTaskBtn"><i
+                                    class="fa-solid fa-plus"></i> Vazifa
+                                qo'shish</button>
+                        </div>
+                    </div>
+
+                    <div class="kanban-board" id="kanbanBoard"></div>
+                </section>
+
+                <section id="tab-projects" class="tab-content">
+                    <div class="panel-card">
+                        <h2>Loyihalarim</h2>
+                        <div class="simple-grid" id="projectsList"></div>
+                    </div>
+                </section>
+
+                <section id="tab-tasks" class="tab-content">
+                    <div class="panel-card">
+                        <h2>Vazifalarim</h2>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Vazifa</th>
+                                        <th>Ustun</th>
+                                        <th>Muhimlik</th>
+                                        <th>Muddat</th>
+                                        <th>Amal</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="allTasksTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="tab-calendar" class="tab-content">
+                    <div class="panel-card">
+                        <h2>Taqvim</h2>
+                        <div class="calendar-list" id="calendarList"></div>
+                    </div>
+                </section>
+
+                <section id="tab-team" class="tab-content">
+                    <div class="panel-card">
+                        <h2>Jamoa a'zolari</h2>
+                        <div class="simple-grid" id="teamList"></div>
+                    </div>
+                </section>
+
+                <section id="tab-settings" class="tab-content">
+                    <div class="panel-card">
+                        <h2>Sozlamalar</h2>
+                        <div class="settings-row">
+                            <span>Qorong'u rejim</span>
+                            <button class="btn btn-secondary"
+                                id="settingsThemeBtn">Rejimni
+                                almashtirish</button>
+                        </div>
+                        <div class="settings-row">
+                            <span>Barcha ma'lumotlarni asl holatiga
+                                qaytarish</span>
+                            <button class="btn btn-danger"
+                                id="settingsResetBtn">Tiklash</button>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <div class="modal-overlay" id="taskModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3 id="taskModalTitle">Yangi vazifa</h3>
+                    <button class="close-btn" data-close="taskModal"><i
+                            class="fa-solid fa-xmark"></i></button>
+                </div>
+                <form id="taskForm">
+                    <input type="hidden" id="taskId">
+                    <label>Sarlavha</label>
+                    <input type="text" id="taskTitle" required
+                        placeholder="Vazifa nomi...">
+
+                    <label>Tavsif</label>
+                    <textarea id="taskDesc" rows="3"
+                        placeholder="Qisqacha tavsif..."></textarea>
+
+                    <div class="form-row">
+                        <div>
+                            <label>Ustun</label>
+                            <select id="taskColumn"></select>
+                        </div>
+                        <div>
+                            <label>Muhimlik</label>
+                            <select id="taskPriority">
+                                <option value="Yuqori">Yuqori</option>
+                                <option value="O'rta">O'rta</option>
+                                <option value="Past">Past</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div>
+                            <label>Muddat</label>
+                            <input type="date" id="taskDate" required>
+                        </div>
+                        <div>
+                            <label>Mas'ul</label>
+                            <select id="taskAssignee">
+                                <option value="KT">Kenji Takahashi</option>
+                                <option value="AS">Azizbek Saidov</option>
+                                <option value="DM">Dilnoza Murodova</option>
+                                <option value="SR">Sardor Rahimov</option>
+                                <option value="MK">Madina Karimova</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-danger hidden"
+                            id="deleteTaskBtn"><i class="fa-solid fa-trash"></i>
+                            O'chirish</button>
+                        <div class="modal-footer-right">
+                            <button type="button" class="btn btn-secondary"
+                                data-close="taskModal">Bekor qilish</button>
+                            <button type="submit"
+                                class="btn btn-primary">Saqlash</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="columnModal">
+            <div class="modal modal-sm">
+                <div class="modal-header">
+                    <h3 id="columnModalTitle">Yangi ustun</h3>
+                    <button class="close-btn" data-close="columnModal"><i
+                            class="fa-solid fa-xmark"></i></button>
+                </div>
+                <form id="columnForm">
+                    <input type="hidden" id="editColumnId">
+                    <label>Ustun nomi</label>
+                    <input type="text" id="columnTitle" required
+                        placeholder="Masalan: Tekshiruvda">
+                    <label>Rang</label>
+                    <div class="color-picker" id="colorPicker">
+                        <button type="button" class="color-dot active"
+                            data-color="#7c3aed"
+                            style="background:#7c3aed"></button>
+                        <button type="button" class="color-dot"
+                            data-color="#0ea5e9"
+                            style="background:#0ea5e9"></button>
+                        <button type="button" class="color-dot"
+                            data-color="#10b981"
+                            style="background:#10b981"></button>
+                        <button type="button" class="color-dot"
+                            data-color="#f59e0b"
+                            style="background:#f59e0b"></button>
+                        <button type="button" class="color-dot"
+                            data-color="#ec4899"
+                            style="background:#ec4899"></button>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary"
+                            data-close="columnModal">Bekor qilish</button>
+                        <button type="submit"
+                            class="btn btn-primary">Saqlash</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="toast" id="toast"></div>
+
+        <script src="main.js"></script>
+    </body>
+</html>
